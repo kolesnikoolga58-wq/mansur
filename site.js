@@ -1,0 +1,12 @@
+const form=document.querySelector('#project-form');
+const message=document.querySelector('#message');
+const status=document.querySelector('#status');
+const prepared=document.querySelector('#prepared');
+const clearPrepared=()=>{prepared.hidden=true;message.value='';status.textContent='';};
+document.querySelector('#kind').addEventListener('change',clearPrepared);
+document.querySelector('#description').addEventListener('input',clearPrepared);
+const projectSection=document.querySelector('#project');
+const mobileCta=document.querySelector('.mobile-cta');
+new IntersectionObserver(entries=>{mobileCta.hidden=entries[0].isIntersecting;},{threshold:0}).observe(projectSection);
+form.addEventListener('submit',event=>{event.preventDefault();const kind=document.querySelector('#kind').value;const details=document.querySelector('#description').value.trim();message.value=`Здравствуйте! Хочу обсудить мебельный проект и запросить расчёт стоимости.\n\nНужно: ${kind.toLowerCase()}.\n${details?`Размеры и пожелания: ${details}\n`:''}\nПодскажите, какая информация понадобится для расчёта?`;document.querySelector('#prepared').hidden=false;status.textContent='Демо-запрос подготовлен. Вы можете скопировать текст.';document.querySelector('#prepared').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});});
+document.querySelector('#copy-message').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);status.textContent='Демо-запрос скопирован. Ничего не отправлено.';}catch{message.focus();message.select();status.textContent='Выделили запрос. Скопируйте его вручную.';}});
